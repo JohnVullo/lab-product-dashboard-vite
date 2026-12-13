@@ -1,17 +1,28 @@
 import React from 'react';
+
+//Imports styles from ProductCard class
 import styles from '../styles/ProductCard.module.css';
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, onRemove }) => {
+
+  // Checks if product is not in stock, change className to outOfStock class using ProductCard CSS class
   return (
-    <div className>
-      {/* TODO: Apply conditional class to <div> above for out-of-stock items */}
+    <div      
+      className={
+        !product.inStock
+          ? `${styles.outOfStockClass} outOfStockClass`
+          : styles.inStockClass
+      }>
       
-      {/* TODO: Display product name */}
+      {/* Displays name of product */}
+      <p>{product.name}</p>
 
-      {/* TODO: Display product price */}
-
-      {/* TODO: Show if the product is in stock or out of stock */}
+      {/* Displays price of product */}
+      <p>{product.price}</p>
       
+      {/* Creates button that when clicked, passes product.id to onRemove function in App */}
+      <button type="button" onClick={() => onRemove(product.id)}>Remove</button>
+
     </div>
   );
 };
